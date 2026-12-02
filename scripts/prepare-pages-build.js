@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const educationLocales = require('../src/data/educationLocales.json');
 
 const buildDirectory = path.resolve(__dirname, '..', 'build');
 const indexPath = path.join(buildDirectory, 'index.html');
@@ -13,6 +14,57 @@ const routes = [
     'articles/underworld-free-souls',
 ];
 
+const siteOrigin = 'https://alanhdchu154.github.io';
+const escapeHtml = (value) => value.replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[char]));
+
+function writeDirectoryPage(route, html) {
+    const routeDirectory = path.join(buildDirectory, route.replace(/^\/+/, ''));
+    fs.mkdirSync(routeDirectory, { recursive: true });
+    fs.writeFileSync(path.join(routeDirectory, 'index.html'), html);
+}
+
+function educationHtml(template, locale, profile) {
+    const url = siteOrigin + profile.path;
+    const replacements = [
+        ['name="description"', profile.description],
+        ['name="keywords"', profile.keywords],
+        ['property="og:title"', profile.title],
+        ['property="og:description"', profile.description],
+        ['property="og:url"', url],
+        ['name="twitter:title"', profile.title],
+        ['name="twitter:description"', profile.description]
+    ];
+    let html = template
+        .replace(/<html lang="[^"]*">/, `<html lang="${locale}">`)
+        .replace(/<title>[^<]*<\/title>/, () => `<title>${escapeHtml(profile.title)}</title>`)
+        // The app ships its own styles. Education routes require no CDN CSS or fonts.
+        .replace(/<link\b[^>]*\bhref="https:\/\/[^"]+"[^>]*>/g, '')
+        .replace(/<noscript>[^<]*<\/noscript>/, locale === 'zh-CN'
+            ? '<noscript>请启用 JavaScript 查看教育作品集。</noscript>'
+            : '<noscript>Please enable JavaScript to view the education portfolio.</noscript>');
+
+    for (const [attribute, value] of replacements) {
+        const tag = new RegExp(`<meta\\s+${attribute}\\s+content="[^"]*"\\s*\\/?>`);
+        if (!tag.test(html)) throw new Error(`Missing ${attribute} in the Pages template.`);
+        html = html.replace(tag, () => `<meta ${attribute} content="${escapeHtml(value)}">`);
+    }
+
+    const languageLinks = Object.entries(educationLocales).map(([language, page]) =>
+        `<link rel="alternate" hreflang="${language}" href="${siteOrigin + page.path}">`
+    ).join('');
+    const ogLocale = locale === 'zh-CN' ? 'zh_CN' : 'en_US';
+    const alternateOgLocale = locale === 'zh-CN' ? 'en_US' : 'zh_CN';
+    return html.replace('</head>', [
+        `<link rel="canonical" href="${url}">`,
+        languageLinks,
+        `<meta property="og:locale" content="${ogLocale}">`,
+        `<meta property="og:locale:alternate" content="${alternateOgLocale}">`,
+        '</head>',
+    ].join(''));
+}
+
 if (!fs.existsSync(indexPath)) {
     throw new Error('Run the production build before preparing GitHub Pages.');
 }
@@ -20,10 +72,10 @@ if (!fs.existsSync(indexPath)) {
 fs.rmSync(resumePath, { force: true });
 fs.copyFileSync(indexPath, path.join(buildDirectory, '404.html'));
 
-for (const route of routes) {
-    const routeDirectory = path.join(buildDirectory, route);
-    fs.mkdirSync(routeDirectory, { recursive: true });
-    fs.copyFileSync(indexPath, path.join(routeDirectory, 'index.html'));
+const template = fs.readFileSync(indexPath, 'utf8');
+for (const route of routes) writeDirectoryPage(route, template);
+for (const [locale, profile] of Object.entries(educationLocales)) {
+    writeDirectoryPage(profile.path, educationHtml(template, locale, profile));
 }
 
-console.log(`Prepared GitHub Pages build with ${routes.length} deep-link routes.`);
+console.log(`Prepared GitHub Pages build with ${routes.length} work routes and ${Object.keys(educationLocales).length} education locales.`);

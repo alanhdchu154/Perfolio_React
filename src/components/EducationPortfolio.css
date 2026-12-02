@@ -1,0 +1,195 @@
+.education-portfolio[lang='zh-CN'] {
+  --display: 'Noto Serif CJK SC', 'Songti SC', SimSun, serif;
+  --label: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
+}
+
+.education-mast {
+  border-bottom: 1px solid var(--rule);
+}
+
+.education-mast__inner,
+.education-mast__controls,
+.education-languages {
+  display: flex;
+  align-items: center;
+}
+
+.education-mast__inner {
+  justify-content: space-between;
+  min-height: 4.25rem;
+  gap: .6rem 1rem;
+}
+
+.education-mast__controls {
+  flex-wrap: wrap;
+  gap: .35rem 1.25rem;
+}
+
+.education-name {
+  color: var(--ink);
+  font: 700 1.1rem/1.3 var(--display);
+}
+
+.education-languages {
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+
+.education-languages a {
+  color: var(--ink-muted);
+  font-size: .84rem;
+  font-weight: 700;
+  padding: .7rem .85rem;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.education-languages a[aria-current='page'] {
+  background: var(--mist);
+  color: var(--teal);
+  border-radius: 7px;
+}
+
+.education-languages a:hover {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.education-intro {
+  padding-top: clamp(3.75rem, 8vw, 7rem);
+}
+
+.education-intro__body {
+  max-width: 59rem;
+}
+
+.education-intro h1 {
+  color: var(--ink);
+  font: 400 clamp(2.8rem, 6vw, 5.75rem)/1.05 var(--display);
+  margin: .85rem 0 1rem;
+  text-wrap: balance;
+}
+
+.education-portfolio[lang='zh-CN'] .education-intro h1 {
+  line-height: 1.2;
+}
+
+.education-intro__identity {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 .7rem;
+}
+
+.education-intro__identity span {
+  color: var(--teal);
+  margin-inline-start: .45rem;
+}
+
+.education-intro__lede {
+  color: var(--ink-muted);
+  font-size: clamp(1.06rem, 1.65vw, 1.28rem);
+  max-width: 39rem;
+  line-height: 1.75;
+}
+
+.education-intro .portfolio-actions {
+  margin-top: 1.25rem;
+}
+
+.education-portfolio .section__intro p.section__eyebrow {
+  color: var(--teal);
+}
+
+.education-portfolio[lang='zh-CN'] .portfolio-dossier__body h3,
+.education-portfolio[lang='zh-CN'] .section__intro h2 {
+  line-height: 1.25;
+}
+
+.education-dossier__context {
+  text-transform: none;
+  letter-spacing: .02em;
+}
+
+.education-support__grid,
+.education-training__list {
+  display: grid;
+  gap: 1rem;
+}
+
+.education-support__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: .7rem;
+}
+
+.education-support__grid article {
+  border-top: 1px solid var(--rule);
+  padding: 1.2rem .75rem 0 0;
+  color: var(--ink-muted);
+}
+
+.education-support__grid h3 {
+  font: 400 1.6rem/1.25 var(--display);
+  color: var(--ink);
+}
+
+.education-training__list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+}
+
+.education-training__list > div {
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: #fff;
+  padding: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.education-training__list dt {
+  margin-bottom: .35rem;
+}
+
+.education-training__list dd {
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.education-portfolio .section.education-contact {
+  background: var(--ink);
+}
+
+.education-portfolio .education-contact .section__eyebrow {
+  color: #a0d8ce;
+}
+
+.education-portfolio .education-contact h2 {
+  color: #fff;
+}
+
+.education-portfolio .education-contact p:not(.section__eyebrow) {
+  color: #d2dce4;
+}
+
+@media (max-width: 640px) {
+  .education-mast__inner {
+    align-items: flex-start;
+    flex-direction: column;
+    padding-block: .75rem;
+  }
+
+  .education-mast__controls {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .education-training__list,
+  .education-support__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .education-intro h1 {
+    font-size: clamp(2.55rem, 8.8vw, 3.15rem);
+  }
+}

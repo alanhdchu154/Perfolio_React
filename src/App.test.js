@@ -53,3 +53,24 @@ test.each([
   await renderAt(path + '/');
   expect(container.querySelector('h1').textContent).toBe(heading);
 });
+
+test.each([
+  ['/education/zh-cn', 'zh-CN', '国际课程、STEM 与学生科研', '/education/'],
+  ['/education', 'en', 'International curriculum, STEM and student research', '/education/zh-cn/'],
+])('serves the education track at %s and links to its equivalent language', async (path, lang, heading, alternate) => {
+  await renderAt(path);
+  expect(document.documentElement.lang).toBe(lang);
+  expect(container.querySelector('h1').textContent).toBe(heading);
+  expect(container.querySelector('a[aria-current="page"]').getAttribute('lang')).toBe(lang);
+  expect(container.querySelector(`.education-languages a[href="${alternate}"]`)).not.toBeNull();
+  expect(container.querySelectorAll('#education-work article')).toHaveLength(3);
+  expect(container.querySelector('.education-mast a[href="#education-work"]')).not.toBeNull();
+  expect(container.querySelector('#education-contact a[href^="mailto:"]')).not.toBeNull();
+  expect(container.querySelector('a[href$=".pdf"]')).toBeNull();
+
+  await renderAt(path + '/');
+  expect(container.querySelector('h1').textContent).toBe(heading);
+  await renderAt('/');
+  expect(container.querySelector('h1').textContent).toContain('Operational data.');
+  expect(container.querySelector('a[href^="/education"]')).toBeNull();
+});

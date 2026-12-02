@@ -1,0 +1,136 @@
+{
+  "zh-CN": {
+    "path": "/education/zh-cn/",
+    "title": "曲华德｜国际课程、AI / STEM 与学生科研",
+    "description": "曲华德的教育作品集：国际课程与学术运营、AI / STEM 项目设计、学生科研指导和教育科技。",
+    "keywords": "曲华德, 国际教育, 国际课程, 学术运营, STEM, 人工智能, 学生科研, 教育科技",
+    "name": "曲华德",
+    "byline": "Alan Hwader Chu",
+    "skip": "跳到正文",
+    "navLabel": "作品集导航",
+    "languageLabel": "选择语言",
+    "languageName": "简体中文",
+    "eyebrow": "国际教育作品集",
+    "heading": "国际课程、STEM 与学生科研",
+    "intro": "我把国际课程、项目制学习和科研指导放进同一套学术体系：学生知道下一步怎么走，老师有共同的标准，学校也能持续跟进。",
+    "firstAction": "查看教育实践",
+    "contactAction": "联系我",
+    "proofLabel": "教育实践方向",
+    "proof": [
+      ["学术运营", "课程路径、GPA 与成绩单"],
+      ["AI / STEM", "项目制学习与科研指导"],
+      ["教育科技", "数据工具与流程自动化"]
+    ],
+    "workLabel": "教育实践",
+    "workTitle": "从课程规划到学生成果",
+    "work": [
+      {
+        "label": "学术运营",
+        "title": "搭建国际课程运营体系",
+        "context": "Genesis of Ideas International School（GIIS）",
+        "body": "设计美高课程路径、GPA 规则和成绩单结构，把选课、进度跟踪和升学规划串起来；将学术要求整理成教师与运营团队可重复执行的流程。",
+        "steps": ["课程规划", "学分与 GPA", "成绩单与升学路径"]
+      },
+      {
+        "label": "AI / STEM 项目",
+        "title": "把学科知识用在真实问题上",
+        "context": "国际课程教学与项目设计",
+        "body": "拥有十余年 STEM 教学经验，覆盖 IGCSE、A-Level 和 AP 相关的物理、化学与数学。课程设计从概念出发，再用项目练习问题拆解、证据判断和成果表达。",
+        "steps": ["学科概念", "项目实践", "成果表达"]
+      },
+      {
+        "label": "学生科研",
+        "title": "把科研拆成学生走得完的过程",
+        "context": "杰尼教育（Shanghai Genius Academy）",
+        "body": "设计并协调中学生科研指导流程，从选题、文献阅读和研究方法，走到学术写作与成果展示。按项目需要衔接科研导师、文献导读和写作辅导。",
+        "steps": ["选题与文献", "方法与证据", "论文与展示"]
+      }
+    ],
+    "systemsLabel": "工程背景",
+    "systemsTitle": "把教育流程做成好用、可维护的工具",
+    "systems": [
+      ["企业系统", "在 Walmart Global Tech 开发支持全美运营的后端与数据工具；在 Booz Allen 使用 Palantir Foundry 搭建工作流程，连接数据建模与业务操作。"],
+      ["教育 AI", "开发学生、家长和老师三方协作的研究原型。用合成对话测试信息边界与角色报告；不把这些测试当作真实学生成效。"]
+    ],
+    "researchLink": "阅读三方协作案例（英文）",
+    "trainingLabel": "学术背景",
+    "trainingTitle": "工程训练与 AI 进修",
+    "training": [
+      ["普渡大学", "材料工程硕士"],
+      ["国立清华大学", "化学工程硕士、学士"],
+      ["得克萨斯大学奥斯汀分校", "人工智能研究生课程"]
+    ],
+    "contactLabel": "联系",
+    "contactTitle": "交流国际课程、STEM 项目与教育科技",
+    "contactBody": "欢迎交流课程与学术运营、学生科研指导，以及学校如何用 AI 和数据工具解决实际问题。",
+    "email": "发邮件",
+    "rights": "保留所有权利。"
+  },
+  "en": {
+    "path": "/education/",
+    "title": "Alan Hwader Chu | International Curriculum, AI / STEM & Student Research",
+    "description": "Alan Hwader Chu’s education portfolio: international curriculum and academic operations, AI and STEM program design, student research mentorship, and EdTech.",
+    "keywords": "Alan Chu, international education, international curriculum, academic operations, STEM, AI, student research, EdTech",
+    "name": "Alan Hwader Chu",
+    "byline": "曲华德",
+    "skip": "Skip to content",
+    "navLabel": "Portfolio navigation",
+    "languageLabel": "Choose language",
+    "languageName": "English",
+    "eyebrow": "International education portfolio",
+    "heading": "International curriculum, STEM and student research",
+    "intro": "I bring curriculum, project-based learning, and research mentorship into one academic system so students know what to do next, teachers share clear standards, and schools can follow progress.",
+    "firstAction": "Explore education work",
+    "contactAction": "Get in touch",
+    "proofLabel": "Education practice areas",
+    "proof": [
+      ["Academic operations", "Course pathways, GPA and transcripts"],
+      ["AI / STEM", "Project-based learning and research mentorship"],
+      ["EdTech", "Data tools and workflow automation"]
+    ],
+    "workLabel": "Education work",
+    "workTitle": "From curriculum planning to student work",
+    "work": [
+      {
+        "label": "Academic operations",
+        "title": "Build the systems that support an international curriculum",
+        "context": "Genesis of Ideas International School (GIIS)",
+        "body": "Designed U.S. high school course pathways, GPA rules, and transcript structures to connect course selection, progress tracking, and college planning. Turned academic requirements into repeatable workflows for teachers and academic teams.",
+        "steps": ["Course planning", "Credits and GPA", "Transcripts and pathways"]
+      },
+      {
+        "label": "AI / STEM programs",
+        "title": "Put subject knowledge to work",
+        "context": "International curriculum teaching and program design",
+        "body": "More than a decade of STEM teaching across physics, chemistry, and mathematics, covering IGCSE, A-Level, and AP. I start with core concepts, then use projects to practice problem framing, evaluating evidence, and explaining results.",
+        "steps": ["Core concepts", "Project work", "Presenting outcomes"]
+      },
+      {
+        "label": "Student research",
+        "title": "Give students a research process they can finish",
+        "context": "Shanghai Genius Academy (杰尼教育)",
+        "body": "Designed and coordinated secondary-school research mentorship from topic selection, reading, and methods through academic writing and presentation. Connected students with research mentors and reading or writing support as projects required.",
+        "steps": ["Topics and literature", "Methods and evidence", "Writing and presentation"]
+      }
+    ],
+    "systemsLabel": "Engineering background",
+    "systemsTitle": "Turn academic workflows into tools people can maintain",
+    "systems": [
+      ["Enterprise systems", "At Walmart Global Tech, I built backend and data tooling for nationwide operations. At Booz Allen, I built Palantir Foundry workflows that connect data models with the work people do."],
+      ["AI in education", "Built a research prototype for coordination among students, parents, and teachers. Synthetic conversations test information boundaries and role-specific reporting, not outcomes for real students."]
+    ],
+    "researchLink": "Read the three-party coordination case study",
+    "trainingLabel": "Academic background",
+    "trainingTitle": "Engineering training and AI coursework",
+    "training": [
+      ["Purdue University", "M.S., Materials Engineering"],
+      ["National Tsing Hua University", "M.S. and B.S., Chemical Engineering"],
+      ["The University of Texas at Austin", "Graduate coursework in Artificial Intelligence"]
+    ],
+    "contactLabel": "Contact",
+    "contactTitle": "Let’s talk curriculum, STEM programs, and EdTech",
+    "contactBody": "I’m happy to discuss academic operations, student research mentorship, and practical uses of AI and data in schools.",
+    "email": "Email me",
+    "rights": "All rights reserved."
+  }
+}
