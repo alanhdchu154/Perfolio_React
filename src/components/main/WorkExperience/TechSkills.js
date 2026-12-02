@@ -11,6 +11,10 @@ const skillGroups = [
         skills: ['SQL', 'ETL pipelines', 'Airflow-style workflows', 'BigQuery', 'Tableau', 'Grafana', 'Splunk']
     },
     {
+        title: 'Enterprise Applications',
+        skills: ['Palantir Foundry', 'Workshop', 'Ontology', 'Functions', 'Workflow design']
+    },
+    {
         title: 'AI Systems',
         skills: ['LLM applications', 'ML workflows', 'Prompted agents', 'Synthetic evaluation', 'Simulation design']
     },

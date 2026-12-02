@@ -1,18 +1,12 @@
-import Nav from './Nav'
-import TextSlider from '../main/TextSlider'
-function Header() {
-    const textList = [
-        "backend systems",
-        "operational data workflows",
-        "applied AI coordination"
-    ];
-    const interval = 2200;
+import Nav from './Nav';
+import Hero from '../main/Hero';
+
+export default function Header() {
     return (
-        <header className='Header'>
+        <header>
+            <a className="portfolio-skip" href="#portfolio-content">Skip to content</a>
             <Nav />
-            <TextSlider textList={textList} interval={interval} />
+            <Hero />
         </header>
     );
 }
-
-export default Header;

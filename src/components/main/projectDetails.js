@@ -1,7 +1,7 @@
 const projectDetails = [
     {
         title: "Enterprise Demand-Supply Gap Decision System",
-        category: "Confidential Case Study / Data Systems",
+        diagram: { caption: "Decision workflow", steps: ["Operational inputs", "Demand and supply signals", "Field review"] },
         description: "A confidential Walmart operations project abstracted for portfolio use: backend and data workflows for demand-supply imbalance visibility across U.S. stores and regional delivery zones.",
         technologies: ["Python", "SQL", "Backend workflows", "ETL", "Operational analytics", "Monitoring", "Data quality"],
         highlights: [
@@ -15,19 +15,19 @@ const projectDetails = [
     },
     {
         title: "GIIS Website & Academic Operations Platform",
-        category: "EdTech / Full Stack",
+        diagram: { caption: "Academic workflow", steps: ["Program pages", "Course pathways", "Academic records"] },
         description: "A production-oriented school platform combining public program pages with academic operations workflows.",
         technologies: ["React", "Bootstrap", "Node.js", "Academic workflows", "PDF generation", "Automation"],
         highlights: [
-            "Connects marketing, academic planning, transcripts, pathways, and graduation tooling.",
-            "Shows product engineering in a real organization with messy users, policy, and workflows."
+            "Connects public program pages with course planning, transcripts, and graduation requirements.",
+            "Turns academic policies into workflows administrators can repeat."
         ],
         github: "https://github.com/alanhdchu154/GIIS-website.git",
         status: "Active product"
     },
     {
         title: "Three-Party AI Education Coordinator",
-        category: "Applied AI / Privacy-Aware Benchmarking",
+        diagram: { caption: "Privacy boundary", steps: ["Private input", "Abstraction", "Audience-specific report"] },
         description: "A research prototype and synthetic benchmark for privacy-preserving student-parent-teacher coordination.",
         technologies: ["Python", "Streamlit", "LiteLLM", "Prompted agents", "Privacy tests", "Synthetic benchmark", "Release gates", "Human review"],
         highlights: [
@@ -41,7 +41,7 @@ const projectDetails = [
     },
     {
         title: "AI Town: GIIS Underworld",
-        category: "AI Simulation / Multi-Agent Worldbuilding",
+        diagram: { caption: "Continuity check", steps: ["Live scene", "Memory gate", "Future behavior"] },
         description: "A long-running school-world research prototype with selective memory, runtime recovery, and partial cultivation-loop evidence.",
         technologies: ["React", "TypeScript", "Convex", "PixiJS", "Ollama", "LLM evaluation", "Agent memory", "Runtime preflight"],
         highlights: [
@@ -52,7 +52,6 @@ const projectDetails = [
         ],
         github: "https://github.com/alanhdchu154/ai-town.git",
         caseStudy: "/case-studies/giis-underworld",
-        visual: "underworld-continuity",
         status: "Partial local evidence"
     }
 ];

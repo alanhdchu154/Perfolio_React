@@ -1,4 +1,4 @@
-import './App.css';
+import './Portfolio.css';
 
 import Footer from './components/shared/Footer';
 import Main from './components/Main';
@@ -9,66 +9,32 @@ import UnderworldFindingsArticle from './components/main/UnderworldFindingsArtic
 import UnderworldCaseStudy from './components/main/UnderworldCaseStudy';
 import WalmartDemandSupplyCaseStudy from './components/main/WalmartDemandSupplyCaseStudy';
 
-function App() {
-  const isWalmartCaseStudy = window.location.pathname === '/case-studies/walmart-demand-supply';
-  const isThreePartyCaseStudy = window.location.pathname === '/case-studies/three-party-ai';
-  const isUnderworldCaseStudy = window.location.pathname === '/case-studies/giis-underworld';
-  const isThreePartyArticle = window.location.pathname === '/articles/three-party-ai-findings';
-  const isUnderworldArticle = window.location.pathname === '/articles/underworld-free-souls';
+const workPages = new Map([
+  ['/case-studies/walmart-demand-supply', WalmartDemandSupplyCaseStudy],
+  ['/case-studies/three-party-ai', ThreePartyCaseStudy],
+  ['/case-studies/giis-underworld', UnderworldCaseStudy],
+  ['/articles/three-party-ai-findings', ThreePartyFindingsArticle],
+  ['/articles/underworld-free-souls', UnderworldFindingsArticle],
+]);
 
-  if (isWalmartCaseStudy) {
+export default function App() {
+  // Static Pages directories can append a trailing slash before serving index.html.
+  const WorkPage = workPages.get(window.location.pathname.replace(/\/+$/, ''));
+
+  if (WorkPage) {
     return (
       <div className="container">
-        <WalmartDemandSupplyCaseStudy />
-        <Footer />
-      </div>
-    );
-  }
-
-  if (isThreePartyCaseStudy) {
-    return (
-      <div className="container">
-        <ThreePartyCaseStudy />
-        <Footer />
-      </div>
-    );
-  }
-
-  if (isThreePartyArticle) {
-    return (
-      <div className="container">
-        <ThreePartyFindingsArticle />
-        <Footer />
-      </div>
-    );
-  }
-
-  if (isUnderworldArticle) {
-    return (
-      <div className="container">
-        <UnderworldFindingsArticle />
-        <Footer />
-      </div>
-    );
-  }
-
-  if (isUnderworldCaseStudy) {
-    return (
-      <div className="container">
-        <UnderworldCaseStudy />
+        <WorkPage />
         <Footer />
       </div>
     );
   }
 
   return (
-    <div className="container">
+    <div className="portfolio-shell">
       <Header />
       <Main />
       <Footer />
     </div>
-
   );
 }
-
-export default App;

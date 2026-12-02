@@ -1,31 +1,23 @@
 import React from 'react';
-import { lazy, Suspense } from 'react';
-// import { Suspense } from 'react';
-const EducationExperience = lazy(() => import('./main/EducationExperience/EducationExperience'));
-const WorkExperience = lazy(() => import('./main/WorkExperience/WorkExperience'));
-const TechSkills = lazy(() => import('./main/WorkExperience/TechSkills'));
-const Projects = lazy(() => import('./main/Projects'));
-const AboutMe = lazy(() => import('./main/AboutMe'));
-const SelectedImpact = lazy(() => import('./main/SelectedImpact'));
-const ContactForm = lazy(() => import('./main/ContactForm'));
-const ResearchInterests = lazy(() => import('./main/ResearchInterests'));
+import Projects from './main/Projects';
+import WorkExperience from './main/WorkExperience/WorkExperience';
+import AboutMe from './main/AboutMe';
 
+import EducationExperience from './main/EducationExperience/EducationExperience';
+import TechSkills from './main/WorkExperience/TechSkills';
+import ContactForm from './main/ContactForm';
+import ResearchInterests from './main/ResearchInterests';
 
-function Main() {
+export default function Main() {
     return (
-        <main className="container-fluid">
-            <Suspense fallback={<div>Loading...</div>}>
-                <AboutMe />
-                <SelectedImpact />
-                <WorkExperience />
-                <TechSkills />
-                <Projects />
-                <ResearchInterests />
-                <EducationExperience />
-                <ContactForm />
-            </Suspense>
+        <main id="portfolio-content" tabIndex={-1}>
+            <Projects />
+            <WorkExperience />
+            <AboutMe />
+            <TechSkills />
+            <ResearchInterests />
+            <EducationExperience />
+            <ContactForm />
         </main>
     );
 }
-
-export default Main;

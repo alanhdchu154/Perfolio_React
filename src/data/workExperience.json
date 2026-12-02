@@ -1,7 +1,18 @@
 [
     {
-        "title": "Software Engineer",
-        "company": "Walmart",
+        "title": "AI/ML Engineer",
+        "company": "Booz Allen Hamilton",
+        "duration": "Jun. 2026 - Present",
+        "tags": ["Palantir Foundry", "Workshop", "Ontology", "Workflow design"],
+        "points": [
+            "Led delivery of a Foundry Workshop application that brought recurring reporting into a structured workflow.",
+            "Designed an issue-tracking workflow around linked Ontology objects so operators could review status, deadlines, and overdue items in one place.",
+            "Reviewed proposed Ontology models before implementation to encourage reuse and avoid duplicate object types."
+        ]
+    },
+    {
+        "title": "Software Engineer → Senior Data Analyst",
+        "company": "Walmart Global Tech",
         "duration": "Oct. 2023 - Apr. 2026",
         "tags": ["Backend systems", "Operational analytics", "Data quality", "Decision support"],
         "points": [
