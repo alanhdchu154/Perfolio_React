@@ -1,7 +1,7 @@
 /* Homepage only. Case-study and article routes keep their established styles. */
 .portfolio-shell {
-  --paper: #f9f8f4;
-  --ink: #132238;
+  --paper: #f7f9f8;
+  --ink: #122539;
   --ink-muted: #49596a;
   --rule: #d8dedb;
   --teal: #0f6b62;
@@ -24,7 +24,7 @@
 }
 
 .portfolio-shell a:focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid var(--teal);
   outline-offset: 4px;
 }
 
@@ -162,6 +162,18 @@
 .portfolio-shell .button--primary:hover {
   color: #fff;
   background: #105b54;
+}
+
+.portfolio-download {
+  color: var(--teal);
+  border-color: var(--rule);
+  gap: .55rem;
+}
+
+.portfolio-download:hover {
+  color: var(--teal);
+  border-color: currentColor;
+  background: var(--mist);
 }
 
 .portfolio-text-link {
@@ -444,6 +456,10 @@
 
 .portfolio-shell .contact-section .section__intro p {
   color: #d2dce4;
+}
+
+.portfolio-shell .contact-section a:focus-visible {
+  outline-color: #a0d8ce;
 }
 
 .portfolio-shell .contact-section a:hover {

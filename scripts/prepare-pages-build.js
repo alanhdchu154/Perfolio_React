@@ -1,10 +1,11 @@
 const fs = require('fs');
 const path = require('path');
 const educationLocales = require('../src/data/educationLocales.json');
+const resumePaths = require('../src/data/publicResumePaths.json');
 
 const buildDirectory = path.resolve(__dirname, '..', 'build');
 const indexPath = path.join(buildDirectory, 'index.html');
-const resumePath = path.join(buildDirectory, 'Resume.pdf');
+const approvedResumes = new Set([resumePaths.engineering, ...Object.values(resumePaths.education)]);
 
 const routes = [
     'case-studies/walmart-demand-supply',
@@ -65,11 +66,33 @@ function educationHtml(template, locale, profile) {
     ].join(''));
 }
 
+function onlyPublishApprovedPdfs() {
+    function filter(directory) {
+        for (const file of fs.readdirSync(directory, { withFileTypes: true })) {
+            const absolutePath = path.join(directory, file.name);
+            if (file.isDirectory()) {
+                filter(absolutePath);
+            } else if (/\.pdf$/i.test(file.name)) {
+                const sitePath = '/' + path.relative(buildDirectory, absolutePath).split(path.sep).join('/');
+                if (!approvedResumes.has(sitePath) || !file.isFile()) fs.rmSync(absolutePath);
+            }
+        }
+    }
+
+    filter(buildDirectory);
+    for (const resume of approvedResumes) {
+        const absolutePath = path.join(buildDirectory, resume.slice(1));
+        if (!fs.existsSync(absolutePath) || fs.readFileSync(absolutePath).subarray(0, 5).toString() !== '%PDF-') {
+            throw new Error(`Missing or invalid approved public résumé: ${resume}`);
+        }
+    }
+}
+
 if (!fs.existsSync(indexPath)) {
     throw new Error('Run the production build before preparing GitHub Pages.');
 }
 
-fs.rmSync(resumePath, { force: true });
+onlyPublishApprovedPdfs();
 fs.copyFileSync(indexPath, path.join(buildDirectory, '404.html'));
 
 const template = fs.readFileSync(indexPath, 'utf8');

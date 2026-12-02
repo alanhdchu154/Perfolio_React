@@ -36,6 +36,7 @@ test('homepage publishes the current work and links to real sections and case st
   });
   expect(container.querySelectorAll('#projects a[href^="/case-studies/"]')).toHaveLength(3);
   expect(container.querySelector('a[href$="Resume.pdf"]')).toBeNull();
+  expect(container.querySelector('a[download][href="/resumes/alan-chu-engineering-en.pdf"]')).not.toBeNull();
   expect(container.querySelector('#contact a[href^="mailto:"]')).not.toBeNull();
 });
 
@@ -55,9 +56,9 @@ test.each([
 });
 
 test.each([
-  ['/education/zh-cn', 'zh-CN', '国际课程、STEM 与学生科研', '/education/'],
-  ['/education', 'en', 'International curriculum, STEM and student research', '/education/zh-cn/'],
-])('serves the education track at %s and links to its equivalent language', async (path, lang, heading, alternate) => {
+  ['/education/zh-cn', 'zh-CN', '国际课程、STEM 与学生科研', '/education/', 'zh-cn'],
+  ['/education', 'en', 'International curriculum, STEM and student research', '/education/zh-cn/', 'en'],
+])('serves the education track at %s and links to its equivalent language', async (path, lang, heading, alternate, resumeLanguage) => {
   await renderAt(path);
   expect(document.documentElement.lang).toBe(lang);
   expect(container.querySelector('h1').textContent).toBe(heading);
@@ -66,7 +67,9 @@ test.each([
   expect(container.querySelectorAll('#education-work article')).toHaveLength(3);
   expect(container.querySelector('.education-mast a[href="#education-work"]')).not.toBeNull();
   expect(container.querySelector('#education-contact a[href^="mailto:"]')).not.toBeNull();
-  expect(container.querySelector('a[href$=".pdf"]')).toBeNull();
+  const resume = container.querySelector('a[download]');
+  expect(resume.getAttribute('href')).toBe(`/resumes/alan-chu-education-${resumeLanguage}.pdf`);
+  expect(container.querySelectorAll('a[href$=".pdf"]')).toHaveLength(1);
 
   await renderAt(path + '/');
   expect(container.querySelector('h1').textContent).toBe(heading);

@@ -15,6 +15,7 @@
     "intro": "我把国际课程、项目制学习和科研指导放进同一套学术体系：学生知道下一步怎么走，老师有共同的标准，学校也能持续跟进。",
     "firstAction": "查看教育实践",
     "contactAction": "联系我",
+    "resumeAction": "下载简历（PDF）",
     "proofLabel": "教育实践方向",
     "proof": [
       ["学术运营", "课程路径、GPA 与成绩单"],
@@ -82,6 +83,7 @@
     "intro": "I bring curriculum, project-based learning, and research mentorship into one academic system so students know what to do next, teachers share clear standards, and schools can follow progress.",
     "firstAction": "Explore education work",
     "contactAction": "Get in touch",
+    "resumeAction": "Download CV (PDF)",
     "proofLabel": "Education practice areas",
     "proof": [
       ["Academic operations", "Course pathways, GPA and transcripts"],

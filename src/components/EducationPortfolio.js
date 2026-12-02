@@ -1,5 +1,7 @@
 import React, { useEffect } from 'react';
 import locales from '../data/educationLocales.json';
+import resumePaths from '../data/publicResumePaths.json';
+import ResumeLink from './shared/ResumeLink';
 import './EducationPortfolio.css';
 
 const profileEmail = 'mailto:alanhdchu.dev@gmail.com';
@@ -52,6 +54,7 @@ export default function EducationPortfolio({ locale }) {
                             <p className="education-intro__lede">{text.intro}</p>
                             <div className="portfolio-actions">
                                 <a className="button button--primary" href="#education-work">{text.firstAction} <span aria-hidden="true">↘</span></a>
+                                <ResumeLink path={resumePaths.education[locale]} label={text.resumeAction} />
                                 <a className="portfolio-text-link" href="#education-contact">{text.contactAction}</a>
                             </div>
                         </div>

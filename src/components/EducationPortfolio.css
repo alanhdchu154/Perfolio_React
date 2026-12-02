@@ -1,3 +1,15 @@
+.education-portfolio {
+  --paper: #fbf6ee;
+  --ink: #302630;
+  --ink-muted: #55454c;
+  --rule: #dac9c4;
+  /* Shared accent variables use wine hues for the education track. */
+  --teal: #762947;
+  --mist: #f3e3e8;
+  --education-accent-hover: #62213f;
+  --education-on-dark: #f8d7e4;
+}
+
 .education-portfolio[lang='zh-CN'] {
   --display: 'Noto Serif CJK SC', 'Songti SC', SimSun, serif;
   --label: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
@@ -5,6 +17,7 @@
 }
 
 .education-mast {
+  border-top: 3px solid var(--teal);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -66,7 +79,7 @@
 }
 
 .education-intro h1 {
-  color: var(--ink);
+  color: var(--teal);
   font: 400 clamp(2.8rem, 6vw, 5.75rem)/1.05 var(--display);
   margin: .85rem 0 1rem;
   text-wrap: balance;
@@ -98,6 +111,10 @@
   margin-top: 1.25rem;
 }
 
+.education-portfolio .section__intro h2 {
+  color: var(--ink);
+}
+
 .education-portfolio .section__intro p.section__eyebrow {
   color: var(--teal);
 }
@@ -105,6 +122,15 @@
 .education-portfolio[lang='zh-CN'] .portfolio-dossier__body h3,
 .education-portfolio[lang='zh-CN'] .section__intro h2 {
   line-height: 1.25;
+}
+
+.education-portfolio .portfolio-dossier__diagram li {
+  color: #5f3145;
+  border-color: #c19aaa;
+}
+
+.education-portfolio .button--primary:hover {
+  background: var(--education-accent-hover);
 }
 
 .education-dossier__context {
@@ -160,8 +186,22 @@
   background: var(--ink);
 }
 
-.education-portfolio .education-contact .section__eyebrow {
-  color: #a0d8ce;
+.education-portfolio .education-contact .section__intro p.section__eyebrow {
+  color: var(--education-on-dark);
+}
+
+.education-portfolio .education-contact .button--primary {
+  background: var(--education-on-dark);
+  color: var(--ink);
+}
+
+.education-portfolio .education-contact a:focus-visible {
+  outline-color: var(--education-on-dark);
+}
+
+.education-portfolio .education-contact .button--primary:hover {
+  background: #fff2f7;
+  color: var(--ink);
 }
 
 .education-portfolio .education-contact h2 {
@@ -169,7 +209,7 @@
 }
 
 .education-portfolio .education-contact p:not(.section__eyebrow) {
-  color: #d2dce4;
+  color: #f4e9ed;
 }
 
 @media (max-width: 640px) {

@@ -1,4 +1,6 @@
 import React from 'react';
+import ResumeLink from '../shared/ResumeLink';
+import resumePaths from '../../data/publicResumePaths.json';
 
 const stages = [
     { label: 'Signals', detail: 'Collect and validate operational data' },
@@ -20,6 +22,7 @@ export default function Hero() {
                         </p>
                         <div className="portfolio-actions">
                             <a className="button button--primary" href="#projects">Explore selected work <span aria-hidden="true">↘</span></a>
+                            <ResumeLink path={resumePaths.engineering} label="Download résumé (PDF)" />
                             <a className="portfolio-text-link" href="#experience">Experience <span aria-hidden="true">↓</span></a>
                         </div>
                     </div>
